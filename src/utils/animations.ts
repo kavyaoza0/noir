@@ -10,7 +10,7 @@ gsap.registerPlugin(ScrollTrigger);
  * Target elements should ideally have `.clip-line` or children with `.clip-reveal-item`.
  */
 export function initClipPathHeadline(
-  target: HTMLElement | string,
+  target: HTMLElement | HTMLElement[] | NodeList | NodeListOf<HTMLElement> | string,
   options: {
     trigger?: HTMLElement | string;
     stagger?: number;
@@ -23,22 +23,53 @@ export function initClipPathHeadline(
     trigger = target,
     stagger = 0.12,
     duration = 1.1,
-    start = 'top 85%',
+    start = 'top 88%',
     delay = 0,
   } = options;
 
-  const elements = typeof target === 'string' 
-    ? gsap.utils.toArray<HTMLElement>(target) 
-    : [target];
+  let elements: HTMLElement[] = [];
+  if (typeof target === 'string') {
+    elements = gsap.utils.toArray<HTMLElement>(target);
+  } else if (target instanceof NodeList || Array.isArray(target)) {
+    elements = Array.from(target as any);
+  } else if (target) {
+    elements = [target as HTMLElement];
+  }
 
   if (!elements.length) return null;
+
+  const isMobile = typeof window !== 'undefined' && (window.innerWidth < 768 || 'ontouchstart' in window);
+
+  // If mobile, use transform & opacity without polygon clipPath to prevent WebKit clipping glitches
+  if (isMobile) {
+    return gsap.fromTo(
+      elements,
+      {
+        yPercent: 80,
+        opacity: 0.15,
+      },
+      {
+        yPercent: 0,
+        opacity: 1,
+        duration: Math.min(duration, 0.9),
+        stagger,
+        delay,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: trigger as gsap.DOMTarget,
+          start: 'top 95%',
+          toggleActions: 'play none none none',
+        },
+      }
+    );
+  }
 
   return gsap.fromTo(
     elements,
     {
       clipPath: 'polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)',
       yPercent: 100,
-      opacity: 0.2,
+      opacity: 0.15,
     },
     {
       clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)',
@@ -48,6 +79,11 @@ export function initClipPathHeadline(
       stagger,
       delay,
       ease: 'power4.out',
+      onComplete: () => {
+        elements.forEach((el) => {
+          el.style.clipPath = 'none';
+        });
+      },
       scrollTrigger: {
         trigger: trigger as gsap.DOMTarget,
         start,
@@ -55,6 +91,46 @@ export function initClipPathHeadline(
       },
     }
   );
+}
+
+/**
+ * Magnetic button interaction helper
+ * Pulls the button towards the cursor on mousemove with smooth spring dampening
+ */
+export function initMagneticElement(element: HTMLElement, strength = 0.35) {
+  if (!element || typeof window === 'undefined' || window.innerWidth < 1024) return () => {};
+
+  const handleMouseMove = (e: MouseEvent) => {
+    const rect = element.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    const distanceX = e.clientX - centerX;
+    const distanceY = e.clientY - centerY;
+
+    gsap.to(element, {
+      x: distanceX * strength,
+      y: distanceY * strength,
+      duration: 0.3,
+      ease: 'power2.out',
+    });
+  };
+
+  const handleMouseLeave = () => {
+    gsap.to(element, {
+      x: 0,
+      y: 0,
+      duration: 0.6,
+      ease: 'elastic.out(1, 0.4)',
+    });
+  };
+
+  element.addEventListener('mousemove', handleMouseMove);
+  element.addEventListener('mouseleave', handleMouseLeave);
+
+  return () => {
+    element.removeEventListener('mousemove', handleMouseMove);
+    element.removeEventListener('mouseleave', handleMouseLeave);
+  };
 }
 
 /**

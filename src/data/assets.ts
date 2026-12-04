@@ -1,8 +1,9 @@
-/**
- * Centralized Asset Manifest for NOIR / FORM
- * All high-fidelity visual assets, video sources, and project datasets
- * are documented and accessible from here.
- */
+import heroSculptureImg from '../assets/images/hero_sculpture_dark_1791569264816.jpg';
+import editorialFashionImg from '../assets/images/editorial_fashion_noir_1791569278412.jpg';
+import architecturalStudyImg from '../assets/images/architectural_light_study_1791569291165.jpg';
+import glassPrismImg from '../assets/images/glass_prism_macro_1791569316900.jpg';
+import spatialGridImg from '../assets/images/spatial_light_grid_1791569326800.jpg';
+import chronosHorologyImg from '../assets/images/chronos_horology_minimalist_1791803353647.jpg';
 
 export interface VideoAsset {
   id: string;
@@ -28,18 +29,19 @@ export interface ProjectItem {
 
 export const ASSET_MANIFEST = {
   images: {
-    heroSculpture: '/hero_sculpture_dark_1791569264816.jpg',
-    editorialFashion: '/editorial_fashion_noir_1791569278412.jpg',
-    architecturalStudy: '/architectural_light_study_1791569291165.jpg',
-    glassPrism: '/glass_prism_macro_1791569316900.jpg',
-    spatialGrid: '/spatial_light_grid_1791569326800.jpg',
+    heroSculpture: heroSculptureImg,
+    editorialFashion: editorialFashionImg,
+    architecturalStudy: architecturalStudyImg,
+    glassPrism: glassPrismImg,
+    spatialGrid: spatialGridImg,
+    chronosHorology: chronosHorologyImg,
   },
   videos: {
     sequenceOne: {
       id: 'vid-01-kinetic-light',
       title: 'Synapse Field — Kinetic Light Architecture',
-      src: '/cinematic_reel.mp4',
-      poster: '/cinematic_poster.jpg',
+      src: import.meta.env.BASE_URL + 'cinematic_reel.mp4',
+      poster: import.meta.env.BASE_URL + 'cinematic_poster.jpg',
       aspectRatio: '16:9',
       durationApprox: 10.0,
       description: 'Generative spatial light installation, kinetic LED matrix, and atmospheric illumination suspended in a dark void.',
@@ -47,10 +49,10 @@ export const ASSET_MANIFEST = {
     sequenceTwo: {
       id: 'vid-02-chromatic-drift',
       title: 'Chromatic Flux — High Speed Motion Study',
-      src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
-      poster: '/src/assets/images/spatial_light_grid_1791569326800.jpg',
+      src: import.meta.env.BASE_URL + 'cinematic_reel.mp4',
+      poster: spatialGridImg,
       aspectRatio: '16:9',
-      durationApprox: 15.0,
+      durationApprox: 10.0,
       description: 'Atmospheric light choreography and nocturnal illumination in dynamic acceleration.',
     } as VideoAsset,
   },
@@ -111,6 +113,17 @@ export const PROJECTS_DATA: ProjectItem[] = [
     description: 'Laser projection grid hanging in mid-air fog, reacting to physical acoustic vibrations.',
     palette: 'Cyan Luminescence · Deep Indigo',
     metrics: 'Permanent Gallery Exhibition · 420m² Footprint',
+  },
+  {
+    id: 'prj-06',
+    title: 'CHRONOS / OBSIDIAN',
+    year: '2024',
+    discipline: 'Precision Horology & Complication Engine',
+    client: 'Manufacture Horlogère Genève',
+    image: ASSET_MANIFEST.images.chronosHorology,
+    description: 'Micro-mechanical gear kinematics simulated in real-time with sub-millimeter specular reflection precision.',
+    palette: 'Matte Titanium · Luminescent Chartreuse · Obsidian',
+    metrics: 'Grand Prix d’Horlogerie Digital Commission',
   },
 ];
 

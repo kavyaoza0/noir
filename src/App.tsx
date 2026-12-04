@@ -4,6 +4,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 import CustomCursor from './components/CustomCursor';
+import AmbientCanvas from './components/AmbientCanvas';
 import Navbar from './components/Navbar';
 import Preloader from './components/Preloader';
 import Hero from './components/Hero';
@@ -18,6 +19,7 @@ import ImageSequenceB from './components/ImageSequenceB';
 import Capabilities from './components/Capabilities';
 import FinalImageSequence from './components/FinalImageSequence';
 import Closing from './components/Closing';
+import EditorialMarquee from './components/EditorialMarquee';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -58,6 +60,9 @@ export default function App() {
       {/* Subtle Film Grain Noise Texture */}
       <div className="film-grain fixed inset-0 pointer-events-none z-30" />
 
+      {/* 3D Interactive Ambient Particle Depth Field & Wire Horizon */}
+      <AmbientCanvas />
+
       {/* Interactive Custom Cursor */}
       <CustomCursor />
 
@@ -71,6 +76,9 @@ export default function App() {
       <main className="relative z-10">
         {/* Section 01: Hero */}
         <Hero isLoaded={isLoaded} />
+
+        {/* Luxury Kinetic Marquee Ribbon 1 */}
+        <EditorialMarquee />
 
         {/* Section 02: Manifesto */}
         <Manifesto />
@@ -89,6 +97,18 @@ export default function App() {
 
         {/* Section 07: Experimental Work Archive */}
         <WorkArchive />
+
+        {/* Luxury Kinetic Marquee Ribbon 2 */}
+        <EditorialMarquee
+          items={[
+            'EXPERIMENTAL COMMISSIONS',
+            'ARCHITECTURAL LIGHT',
+            'SUB-SECOND INTERACTION',
+            'OBSIDIAN METALLURGY',
+            'TACTILE PRECISION',
+            'ATELIER MILANO',
+          ]}
+        />
 
         {/* Section 08: Scroll-Driven Video Sequence B */}
         <ScrollVideoTwo />

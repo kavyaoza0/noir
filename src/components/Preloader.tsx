@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import gsap from 'gsap';
+import { Compass } from 'lucide-react';
 
 interface PreloaderProps {
   onComplete: () => void;
@@ -60,8 +61,7 @@ export default function Preloader({ onComplete }: PreloaderProps) {
 
         <div className="flex flex-col items-center justify-center text-center">
           <div className="w-12 h-12 mb-6 border border-white/20 rounded-full flex items-center justify-center relative">
-            <div className="w-2 h-2 bg-[#d6ff38] rounded-full animate-ping" />
-            <div className="w-2 h-2 bg-[#d6ff38] rounded-full absolute" />
+            <Compass className="w-5 h-5 text-[#d6ff38] animate-spin" style={{ animationDuration: '8s' }} />
           </div>
           <h1 className="text-4xl md:text-6xl font-['Syne'] font-bold tracking-tighter text-white">
             NOIR <span className="text-[#d6ff38]">/</span> FORM

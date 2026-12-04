@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { ASSET_MANIFEST } from '../data/assets';
 import { initClipPathHeadline } from '../utils/animations';
 import { soundEngine } from '../utils/sound';
+import SpotlightCard from './SpotlightCard';
 
 export default function ScrollVideoTwo() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -10,6 +11,7 @@ export default function ScrollVideoTwo() {
 
   const [sliderPos, setSliderPos] = useState(50); // percentage 0 to 100
   const [isDragging, setIsDragging] = useState(false);
+  const lastSoundTickRef = useRef<number>(50);
 
   useEffect(() => {
     if (headlineRef.current) {
@@ -26,8 +28,14 @@ export default function ScrollVideoTwo() {
     if (!sliderFrameRef.current) return;
     const rect = sliderFrameRef.current.getBoundingClientRect();
     const x = Math.max(0, Math.min(e.clientX - rect.left, rect.width));
-    const percent = (x / rect.width) * 100;
+    const percent = Math.round((x / rect.width) * 100);
     setSliderPos(percent);
+
+    // Audio feedback every 6% of motion
+    if (Math.abs(percent - lastSoundTickRef.current) >= 6) {
+      soundEngine.playClick(700 + percent * 4);
+      lastSoundTickRef.current = percent;
+    }
   };
 
   const handlePointerDown = () => {
@@ -43,7 +51,7 @@ export default function ScrollVideoTwo() {
     <section
       id="cinematic-two"
       ref={containerRef}
-      className="relative w-full min-h-screen bg-[#050505] flex flex-col justify-between py-14 sm:py-20 md:py-28 px-4 sm:px-8 md:px-12 border-b border-white/5 overflow-hidden select-none"
+      className="relative w-full min-h-[100dvh] bg-[#050505] flex flex-col justify-between py-14 sm:py-20 md:py-28 px-4 sm:px-8 md:px-12 lg:px-16 border-b border-white/5 overflow-hidden select-none"
     >
       {/* Background ambient lighting */}
       <div className="absolute top-1/2 left-1/3 -translate-y-1/2 w-[700px] h-[500px] bg-[#d6ff38]/[0.018] blur-[170px] pointer-events-none rounded-full" />
@@ -101,68 +109,80 @@ export default function ScrollVideoTwo() {
           </div>
         </div>
 
-        {/* Right: Interactive Split-Lens Curtain Reveal Canvas */}
+        {/* Right: Interactive Split-Lens Curtain Reveal Canvas with 3D Tilt & Specular Rim */}
         <div className="lg:col-span-7 relative">
-          <div
-            ref={sliderFrameRef}
-            onPointerMove={handlePointerMove}
-            onPointerDown={handlePointerDown}
-            onPointerUp={handlePointerUp}
-            className="relative aspect-[4/3] sm:aspect-video lg:aspect-[16/10] w-full rounded-2xl overflow-hidden border border-white/15 bg-black shadow-2xl cursor-ew-resize touch-none group"
+          <SpotlightCard
+            spotlightColor="rgba(214, 255, 56, 0.16)"
+            className="p-1 rounded-3xl bg-white/[0.03] border border-white/15 shadow-2xl"
           >
-            {/* Base Layer: Side A (Architectural Monolith) */}
-            <div className="absolute inset-0 w-full h-full">
-              <img
-                src={ASSET_MANIFEST.images.architecturalStudy}
-                alt="Brutalist Architecture Study"
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
-              <div className="absolute bottom-5 left-5 text-xs font-mono text-white/80 pointer-events-none">
-                <span className="text-white/40 block text-[10px] uppercase">STATE A</span>
-                <span className="font-semibold">Monolithic Concrete Void</span>
-              </div>
-            </div>
-
-            {/* Revealing Layer: Side B (Editorial Fashion Silhouette) */}
             <div
-              className="absolute inset-0 w-full h-full will-change-[clip-path]"
-              style={{
-                clipPath: `polygon(0% 0%, ${sliderPos}% 0%, ${sliderPos}% 100%, 0% 100%)`,
-              }}
+              ref={sliderFrameRef}
+              onPointerMove={handlePointerMove}
+              onPointerDown={handlePointerDown}
+              onPointerUp={handlePointerUp}
+              className="gpu-layer relative aspect-[4/3] sm:aspect-video lg:aspect-[16/10] w-full rounded-2xl overflow-hidden bg-black cursor-ew-resize touch-none group"
+              style={{ willChange: 'transform', backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden', transform: 'translateZ(0)' }}
             >
-              <img
-                src={ASSET_MANIFEST.images.editorialFashion}
-                alt="Avant-Garde Architectural Fashion"
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
-              <div className="absolute bottom-5 left-5 text-xs font-mono text-[#d6ff38] pointer-events-none">
-                <span className="text-[#d6ff38]/60 block text-[10px] uppercase">STATE B</span>
-                <span className="font-semibold">Sculpted Human Form</span>
-              </div>
-            </div>
-
-            {/* Sliding Divider Bar & Handle */}
-            <div
-              className="absolute top-0 bottom-0 w-[2px] bg-[#d6ff38] pointer-events-none shadow-[0_0_15px_#d6ff38]"
-              style={{ left: `${sliderPos}%` }}
-            >
-              {/* Center Draggable Circular Knob */}
-              <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-black/90 border border-[#d6ff38] flex items-center justify-center text-[#d6ff38] shadow-lg backdrop-blur-md">
-                <div className="flex gap-0.5 items-center">
-                  <span className="text-[10px] font-mono select-none">‹›</span>
+              {/* Base Layer: Side A (Architectural Monolith) */}
+              <div className="gpu-layer absolute inset-0 w-full h-full" style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden', transform: 'translateZ(0)' }}>
+                <img
+                  src={ASSET_MANIFEST.images.architecturalStudy}
+                  alt="Brutalist Architecture Study"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover"
+                  style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
+                <div className="absolute bottom-5 left-5 text-xs font-mono text-white/80 pointer-events-none">
+                  <span className="text-white/40 block text-[10px] uppercase">STATE A</span>
+                  <span className="font-semibold">Monolithic Concrete Void</span>
                 </div>
               </div>
-            </div>
 
-            {/* Prompt Badge */}
-            <div className="absolute top-4 right-4 text-[10px] font-mono text-white/70 bg-black/60 backdrop-blur-md px-3 py-1.5 rounded border border-white/10 pointer-events-none">
-              <span>DRAG OR HOVER TO REVEAL · {Math.round(sliderPos)}%</span>
+              {/* Revealing Layer: Side B (Editorial Fashion Silhouette) */}
+              <div
+                className="gpu-layer absolute inset-0 w-full h-full will-change-[clip-path]"
+                style={{
+                  clipPath: `polygon(0% 0%, ${sliderPos}% 0%, ${sliderPos}% 100%, 0% 100%)`,
+                  willChange: 'clip-path, transform',
+                  backfaceVisibility: 'hidden',
+                  WebkitBackfaceVisibility: 'hidden',
+                  transform: 'translateZ(0)',
+                }}
+              >
+                <img
+                  src={ASSET_MANIFEST.images.editorialFashion}
+                  alt="Avant-Garde Architectural Fashion"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover"
+                  style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
+                <div className="absolute bottom-5 left-5 text-xs font-mono text-[#d6ff38] pointer-events-none">
+                  <span className="text-[#d6ff38]/60 block text-[10px] uppercase">STATE B</span>
+                  <span className="font-semibold">Sculpted Human Form</span>
+                </div>
+              </div>
+
+              {/* Sliding Divider Bar & Handle */}
+              <div
+                className="absolute top-0 bottom-0 w-[2px] bg-[#d6ff38] pointer-events-none shadow-[0_0_15px_#d6ff38]"
+                style={{ left: `${sliderPos}%` }}
+              >
+                {/* Center Draggable Circular Knob */}
+                <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/90 border-2 border-[#d6ff38] flex items-center justify-center text-[#d6ff38] shadow-xl backdrop-blur-md">
+                  <div className="flex gap-0.5 items-center">
+                    <span className="text-xs font-mono font-bold select-none">‹›</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Prompt Badge */}
+              <div className="absolute top-4 right-4 text-[10px] font-mono text-white/70 bg-black/60 backdrop-blur-md px-3 py-1.5 rounded border border-white/10 pointer-events-none">
+                <span>DRAG OR HOVER TO REVEAL · {Math.round(sliderPos)}%</span>
+              </div>
             </div>
-          </div>
+          </SpotlightCard>
         </div>
       </div>
 

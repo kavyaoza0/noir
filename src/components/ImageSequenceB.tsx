@@ -1,6 +1,7 @@
 import React, { useRef, useEffect } from 'react';
 import { ASSET_MANIFEST } from '../data/assets';
 import { initClipPathHeadline } from '../utils/animations';
+import SpotlightCard from './SpotlightCard';
 
 export default function ImageSequenceB() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -20,7 +21,7 @@ export default function ImageSequenceB() {
   return (
     <section
       ref={containerRef}
-      className="relative w-full min-h-screen bg-[#050505] flex flex-col justify-between py-14 sm:py-20 md:py-28 px-4 sm:px-8 md:px-12 border-b border-white/5 overflow-hidden select-none"
+      className="relative w-full min-h-[100dvh] bg-[#050505] flex flex-col justify-between py-14 sm:py-20 md:py-28 px-4 sm:px-8 md:px-12 lg:px-16 border-b border-white/5 overflow-hidden select-none"
     >
       {/* Background ambient lighting */}
       <div className="absolute top-1/3 right-1/4 w-[600px] h-[400px] bg-[#d6ff38]/[0.015] blur-[150px] pointer-events-none rounded-full" />
@@ -37,7 +38,7 @@ export default function ImageSequenceB() {
         </div>
       </div>
 
-      {/* Main Editorial Presentation (Clean, unpinned, luxury layout) */}
+      {/* Main Editorial Presentation */}
       <div className="max-w-7xl mx-auto w-full my-auto py-8 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center z-10">
         {/* Left: Staggered Clip-Path Headline & Editorial Context */}
         <div className="lg:col-span-5 space-y-4 sm:space-y-6">
@@ -49,13 +50,13 @@ export default function ImageSequenceB() {
             ref={headlineRef}
             className="text-3xl sm:text-5xl lg:text-6xl font-['Syne'] font-extrabold text-white tracking-tight uppercase leading-[0.98]"
           >
-            <span className="block overflow-hidden">
+            <span className="block overflow-hidden pb-1">
               <span className="clip-headline-line block">Refraction of</span>
             </span>
-            <span className="block overflow-hidden">
+            <span className="block overflow-hidden pb-1">
               <span className="clip-headline-line block text-[#d6ff38]">Physical</span>
             </span>
-            <span className="block overflow-hidden">
+            <span className="block overflow-hidden pb-1">
               <span className="clip-headline-line block">Light</span>
             </span>
           </h2>
@@ -78,10 +79,13 @@ export default function ImageSequenceB() {
           </div>
         </div>
 
-        {/* Right: Layered Photographic Composition */}
+        {/* Right: Layered Photographic Composition with Spotlight illumination */}
         <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
           {/* Photograph 1: Glass Prism Macro */}
-          <div className="group relative aspect-[4/5] rounded-2xl overflow-hidden border border-white/10 bg-[#0c0c10] shadow-2xl">
+          <SpotlightCard
+            spotlightColor="rgba(214, 255, 56, 0.16)"
+            className="group relative aspect-[4/5] rounded-2xl overflow-hidden border border-white/10 bg-[#0c0c10] shadow-2xl"
+          >
             <img
               src={ASSET_MANIFEST.images.glassPrism}
               alt="Optical Refraction Prism"
@@ -90,13 +94,16 @@ export default function ImageSequenceB() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent pointer-events-none" />
             <div className="absolute bottom-5 left-5 right-5 text-xs font-mono text-white/80">
-              <span className="text-[#d6ff38] block text-[10px] uppercase">FIG. 01 · MACRO QUARTZ</span>
+              <span className="text-[#d6ff38] block text-[10px] uppercase font-bold">FIG. 01 · MACRO QUARTZ</span>
               <span className="font-semibold">Prismatic Dispersion</span>
             </div>
-          </div>
+          </SpotlightCard>
 
           {/* Photograph 2: Spatial Light Grid */}
-          <div className="group relative aspect-[4/5] rounded-2xl overflow-hidden border border-white/10 bg-[#0c0c10] shadow-2xl sm:translate-y-8">
+          <SpotlightCard
+            spotlightColor="rgba(214, 255, 56, 0.16)"
+            className="group relative aspect-[4/5] rounded-2xl overflow-hidden border border-white/10 bg-[#0c0c10] shadow-2xl sm:translate-y-8"
+          >
             <img
               src={ASSET_MANIFEST.images.spatialGrid}
               alt="Spatial Light Grid Installation"
@@ -105,10 +112,10 @@ export default function ImageSequenceB() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent pointer-events-none" />
             <div className="absolute bottom-5 left-5 right-5 text-xs font-mono text-white/80">
-              <span className="text-[#d6ff38] block text-[10px] uppercase">FIG. 02 · ARCHITECTURAL SCALE</span>
+              <span className="text-[#d6ff38] block text-[10px] uppercase font-bold">FIG. 02 · ARCHITECTURAL SCALE</span>
               <span className="font-semibold">Volumetric Atmosphere</span>
             </div>
-          </div>
+          </SpotlightCard>
         </div>
       </div>
 

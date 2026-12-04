@@ -57,24 +57,32 @@ export default function FinalImageSequence() {
   return (
     <section
       ref={containerRef}
-      className="relative w-full h-screen bg-[#050505] flex items-center justify-center overflow-hidden border-b border-white/5"
+      className="relative w-full min-h-[100dvh] h-[100dvh] bg-[#050505] flex items-center justify-center overflow-hidden border-b border-white/5"
     >
       {/* Header */}
-      <div className="absolute top-4 sm:top-8 left-4 sm:left-8 md:left-12 right-4 sm:right-8 md:right-12 z-20 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs font-mono text-white/50 tracking-widest pointer-events-none">
-        <span>10 / MONOLITHIC PANORAMA</span>
-        <span>OPTICAL DILATION</span>
+      <div className="absolute top-4 sm:top-8 left-4 sm:left-8 md:left-12 lg:left-16 right-4 sm:right-8 md:right-12 lg:right-16 z-20 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs font-mono text-white/50 tracking-widest pointer-events-none">
+        <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
+          <span className="text-white font-semibold">11 / MONOLITHIC PANORAMA</span>
+          <span aria-hidden="true" className="hidden sm:inline">·</span>
+          <span className="hidden sm:inline">OPTICAL DILATION</span>
+        </div>
+        <div className="text-right">
+          <span className="text-[#d6ff38] font-bold">FULL HORIZON</span>
+        </div>
       </div>
 
       {/* Center Image Frame that scales to full screen */}
       <div
         ref={visualRef}
-        className="relative w-[92vw] sm:w-[90vw] h-[60vh] sm:h-[70vh] overflow-hidden border border-white/10 shadow-2xl transition-[border-radius] duration-200"
+        className="gpu-layer relative w-[92vw] sm:w-[90vw] h-[60vh] sm:h-[70vh] overflow-hidden border border-white/10 shadow-2xl transition-[border-radius] duration-200"
+        style={{ willChange: 'transform', backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden', transform: 'translateZ(0)' }}
       >
         <img
           src={ASSET_MANIFEST.images.heroSculpture}
           alt="Monolithic Chromium Sculpture"
           referrerPolicy="no-referrer"
-          className="w-full h-full object-cover scale-105"
+          className="gpu-layer w-full h-full object-cover scale-105"
+          style={{ willChange: 'transform', backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden', transform: 'translateZ(0)' }}
         />
 
         {/* Ambient Dark Gradient Scrim */}
@@ -83,7 +91,8 @@ export default function FinalImageSequence() {
         {/* Pinned Editorial Caption */}
         <div
           ref={captionRef}
-          className="absolute bottom-6 sm:bottom-10 left-4 sm:left-8 md:left-16 right-4 sm:right-8 md:right-16 flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6"
+          className="gpu-layer absolute bottom-6 sm:bottom-10 left-4 sm:left-8 md:left-16 right-4 sm:right-8 md:right-16 flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6"
+          style={{ willChange: 'transform, opacity', backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden', transform: 'translateZ(0)' }}
         >
           <div className="max-w-xl">
             <span className="text-[10px] sm:text-xs font-mono text-[#d6ff38] tracking-widest uppercase block mb-1.5 sm:mb-2">
